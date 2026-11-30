@@ -70,6 +70,8 @@
     }
     h1 span { color: var(--orange); }
     .art-dark { display: none; }
+    .art-link { display: block; }
+    .art-link:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
     .theme-switch {
       position: fixed;
       top: 16px;
@@ -116,8 +118,10 @@
     <button type="button" data-theme-choice="dark" aria-label="Dark" title="Dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
   </div>
   <main>
-    <img class="art-light" src="assets/donkeycorn.png" alt="A donkey with a carrot for a unicorn horn" width="480" height="800">
-    <img class="art-dark" src="assets/donkeycorn-dark.png" alt="A donkey with a carrot for a unicorn horn" width="480" height="800" loading="lazy">
+    <a class="art-link" href="define/" aria-label="What is a donkeycorn?">
+      <img class="art-light" src="assets/donkeycorn.png" alt="A donkey with a carrot for a unicorn horn" width="480" height="800">
+      <img class="art-dark" src="assets/donkeycorn-dark.png" alt="A donkey with a carrot for a unicorn horn" width="480" height="800" loading="lazy">
+    </a>
     <h1>donkeycorn<span>.co</span></h1>
   </main>
   <script>
