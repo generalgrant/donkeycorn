@@ -16,7 +16,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #ffffff;
@@ -70,7 +70,6 @@
     }
     h1 span { color: var(--orange); }
     .art-dark { display: none; }
-    .art-link { display: block; }
     .stage { position: relative; }
     .bubble {
       position: absolute;
@@ -88,7 +87,6 @@
       animation: bob 4s ease-in-out infinite;
       transition: color 0.15s, border-color 0.15s;
     }
-    .bubble span { color: var(--orange); }
     .bubble:hover, .bubble:focus-visible { color: var(--orange); border-color: var(--orange); outline: none; }
     .bubble::before, .bubble::after { content: ""; position: absolute; border-style: solid; }
     /* left bubble, tail pointing right toward the head */
@@ -116,7 +114,47 @@
       .b-invest::after { top: -10px; left: 30%; margin: 0 0 0 2px; border-width: 0 7px 11px 7px; border-color: transparent transparent var(--bg) transparent; }
       .b-invest:hover::before, .b-invest:focus-visible::before { border-color: transparent transparent var(--orange) transparent; }
     }
-    .art-link:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
+    /* "What's a donkeycorn?" grows into a big bubble; any click closes it */
+    .def-pop {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      background: color-mix(in srgb, var(--bg) 72%, transparent);
+      -webkit-backdrop-filter: blur(3px);
+      backdrop-filter: blur(3px);
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .def-pop[hidden] { display: none; }
+    .def-pop.open { opacity: 1; }
+    .def-pop:focus { outline: none; }
+    .def-card {
+      width: 100%;
+      max-width: 36rem;
+      max-height: calc(100vh - 32px);
+      overflow: auto;
+      padding: 28px 30px 20px;
+      background: var(--bg);
+      border: 2px solid var(--graphite);
+      border-radius: 28px;
+      line-height: 1.6;
+      transition: transform 0.38s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .def-card h2 { margin: 0; font-size: clamp(1.8rem, 7vw, 2.75rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+    .def-card h2 span { color: var(--orange); }
+    .def-card .pron { margin: 4px 0 0; opacity: 0.7; }
+    .def-card .pos { margin: 16px 0 8px; font-style: italic; color: var(--orange); }
+    .def-card ol { margin: 0; padding-left: 1.5em; }
+    .def-card li { margin-bottom: 10px; padding-left: 4px; }
+    .def-card li::marker { color: var(--orange); font-weight: 700; }
+    .def-card .cmp { opacity: 0.7; }
+    .def-card blockquote { margin: 20px 0 0; padding-left: 14px; border-left: 3px solid var(--orange); font-style: italic; }
+    .def-card .hint { margin: 18px 0 0; text-align: center; font-size: 0.8rem; opacity: 0.5; }
+    @media (prefers-reduced-motion: reduce) { .def-pop, .def-card { transition: none; } }
     .theme-switch {
       position: fixed;
       top: 16px;
@@ -164,15 +202,27 @@
   </div>
   <main>
     <div class="stage">
-    <a class="bubble b-define" href="define/">What’s a donkey<span>corn</span>?</a>
+    <a class="bubble b-define" href="define/">What’s a donkeycorn?</a>
     <a class="bubble b-invest" href="invest/">How we invest →</a>
-    <a class="art-link" href="define/" aria-label="What is a donkeycorn?" tabindex="-1">
-      <img class="art-light" src="assets/donkeycorn.png" alt="A donkey with a carrot for a unicorn horn" width="480" height="800">
-      <img class="art-dark" src="assets/donkeycorn-dark.png" alt="A donkey with a carrot for a unicorn horn" width="480" height="800" loading="lazy">
-    </a>
+    <img class="art-light" src="assets/donkeycorn.png" alt="A donkey with a carrot for a unicorn horn" width="480" height="800">
+    <img class="art-dark" src="assets/donkeycorn-dark.png" alt="A donkey with a carrot for a unicorn horn" width="480" height="800" loading="lazy">
     </div>
     <h1>donkeycorn<span>.co</span></h1>
   </main>
+  <div class="def-pop" id="def" role="dialog" aria-modal="true" aria-labelledby="def-title" tabindex="-1" hidden>
+    <div class="def-card">
+      <h2 id="def-title">don·key·<span>corn</span></h2>
+      <p class="pron">/ˈdäNG-kē-ˌkôrn/</p>
+      <p class="pos">noun</p>
+      <ol>
+        <li>A tiny, scrappy startup making millions in real profit without raising venture capital.</li>
+        <li>A 1-to-3-person business powered by AI and hustle instead of headcount and hype. <span class="cmp">(Compare: unicorn.)</span></li>
+        <li>Entrepreneur that grinds like a mule and parties like a unicorn.</li>
+      </ol>
+      <blockquote>“They skipped the VC pitch decks, hired zero bloated teams, and built a pure donkeycorn.”</blockquote>
+      <p class="hint">tap anywhere to close</p>
+    </div>
+  </div>
   <script>
     (function () {
       var root = document.documentElement;
@@ -197,6 +247,47 @@
       });
       window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", syncThemeColor);
       apply(root.dataset.theme);
+    })();
+
+    // Definition bubble: grows out of whatever was clicked, shrinks back on close.
+    (function () {
+      var pop = document.getElementById("def");
+      var card = pop.querySelector(".def-card");
+      var still = window.matchMedia("(prefers-reduced-motion: reduce)");
+      var from = null, closing = 0;
+
+      function toward(el) {
+        var r = el.getBoundingClientRect(), c = card.getBoundingClientRect();
+        var dx = r.left + r.width / 2 - (c.left + c.width / 2);
+        var dy = r.top + r.height / 2 - (c.top + c.height / 2);
+        var s = Math.max(Math.min(r.width / c.width, r.height / c.height), 0.05);
+        return "translate(" + dx + "px," + dy + "px) scale(" + s + ")";
+      }
+      function open(e) {
+        e.preventDefault();
+        clearTimeout(closing);
+        from = e.currentTarget;
+        pop.hidden = false;
+        if (!still.matches) {
+          card.style.transition = "none";
+          card.style.transform = toward(from);
+          card.offsetWidth; // commit the start position
+          card.style.transition = "";
+        }
+        card.style.transform = "";
+        pop.classList.add("open");
+        pop.focus();
+      }
+      function close() {
+        if (pop.hidden || !pop.classList.contains("open")) return;
+        pop.classList.remove("open");
+        if (!still.matches) card.style.transform = toward(from);
+        closing = setTimeout(function () { pop.hidden = true; card.style.transform = ""; }, still.matches ? 0 : 380);
+        from.focus();
+      }
+      document.querySelector(".b-define").addEventListener("click", open);
+      pop.addEventListener("click", close);
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
     })();
   </script>
 </body>

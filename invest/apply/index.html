@@ -82,7 +82,7 @@
   <main>
     <p class="crumb"><a href="/">donkeycorn<span class="o">.co</span></a> / <a href="/invest/">invest</a> / apply</p>
     <h1>Apply to be <span class="o">backed.</span></h1>
-    <p class="lede">About five minutes. No deck or financials needed yet. We read every application and reply either way.</p>
+    <p class="lede">A few minutes. No deck or financials needed yet.</p>
 
     <form id="apply" novalidate>
       <fieldset>
@@ -96,14 +96,14 @@
           <div class="field"><label class="q" for="website">Website or LinkedIn <small>(optional)</small></label><input type="text" id="website" name="website" inputmode="url" maxlength="300"></div>
         </div>
         <div class="field"><label class="q" for="building">What are you building?</label><span class="hint">One or two sentences.</span><textarea id="building" name="building" required maxlength="1200"></textarea></div>
+        <div class="field"><label class="q" for="edge">What makes it hard to copy?</label><span class="hint">Know-how, customers, distribution, a niche. Whatever your edge is.</span><textarea id="edge" name="edge" required maxlength="1500"></textarea></div>
+        <div class="field" data-group="bottleneck"><span class="qtext" style="display:block;margin:0 0 6px;font-size:.8rem;font-weight:700">Your biggest bottlenecks right now <small style="font-weight:500;opacity:.65">(pick any)</small></span><div class="chips"><label class="chip"><input type="checkbox" name="bottleneck" value="strategy"><span>Strategy</span></label><label class="chip"><input type="checkbox" name="bottleneck" value="finance"><span>Finance</span></label><label class="chip"><input type="checkbox" name="bottleneck" value="operations"><span>Operations</span></label><label class="chip"><input type="checkbox" name="bottleneck" value="legal"><span>Legal &amp; risk</span></label><label class="chip"><input type="checkbox" name="bottleneck" value="sales"><span>Sales &amp; marketing</span></label><label class="chip"><input type="checkbox" name="bottleneck" value="technology"><span>Technology</span></label><label class="chip"><input type="checkbox" name="bottleneck" value="people"><span>People</span></label><label class="chip"><input type="checkbox" name="bottleneck" value="founder"><span>Me, the founder</span></label></div></div>
       </fieldset>
 
       <fieldset>
         <legend><span class="n">02</span>Where you are</legend>
         <div class="field" data-group="team"><span class="q qtext" style="display:block;margin:0 0 6px;font-size:.8rem;font-weight:700">Team size</span><div class="chips"><label class="chip"><input type="radio" name="team" value="solo" required><span>Just me</span></label><label class="chip"><input type="radio" name="team" value="2-3"><span>2–3</span></label><label class="chip"><input type="radio" name="team" value="4+"><span>4+</span></label></div></div>
         <div class="field" data-group="revenue"><span class="qtext" style="display:block;margin:0 0 6px;font-size:.8rem;font-weight:700">Annual revenue</span><div class="chips"><label class="chip"><input type="radio" name="revenue" value="pre" required><span>Pre-revenue</span></label><label class="chip"><input type="radio" name="revenue" value="lt100k"><span>Under $100k</span></label><label class="chip"><input type="radio" name="revenue" value="100k-1m"><span>$100k–$1M</span></label><label class="chip"><input type="radio" name="revenue" value="1m+"><span>$1M+</span></label></div></div>
-        <div class="field" data-group="customers"><span class="qtext" style="display:block;margin:0 0 6px;font-size:.8rem;font-weight:700">Paying customers?</span><div class="chips"><label class="chip"><input type="radio" name="customers" value="yes" required><span>Yes</span></label><label class="chip"><input type="radio" name="customers" value="no"><span>Not yet</span></label></div></div>
-        <div class="field"><label class="q" for="edge">What makes it hard to copy?</label><span class="hint">Know-how, customers, distribution, a niche. Whatever your edge is.</span><textarea id="edge" name="edge" required maxlength="1500"></textarea></div>
       </fieldset>
 
       <fieldset>
@@ -111,22 +111,6 @@
         <div class="field" data-group="raised"><span class="qtext" style="display:block;margin:0 0 6px;font-size:.8rem;font-weight:700">Have you raised money?</span><div class="chips"><label class="chip"><input type="radio" name="raised" value="no" required><span>No</span></label><label class="chip"><input type="radio" name="raised" value="ff"><span>Friends &amp; family</span></label><label class="chip"><input type="radio" name="raised" value="angel"><span>Angels</span></label><label class="chip"><input type="radio" name="raised" value="vc"><span>Venture capital</span></label></div></div>
         <div class="field" data-group="majority"><span class="qtext" style="display:block;margin:0 0 6px;font-size:.8rem;font-weight:700">Do the founders still own the majority?</span><div class="chips"><label class="chip"><input type="radio" name="majority" value="yes" required><span>Yes</span></label><label class="chip"><input type="radio" name="majority" value="no"><span>No</span></label></div></div>
         <div class="field" data-group="raising"><span class="qtext" style="display:block;margin:0 0 6px;font-size:.8rem;font-weight:700">Planning to raise in the next 12 months?</span><div class="chips"><label class="chip"><input type="radio" name="raising" value="yes" required><span>Yes</span></label><label class="chip"><input type="radio" name="raising" value="maybe"><span>Maybe</span></label><label class="chip"><input type="radio" name="raising" value="no"><span>No</span></label></div></div>
-      </fieldset>
-
-      <fieldset>
-        <legend><span class="n">04</span>Where it hurts</legend>
-        <div class="field" data-group="bottleneck"><span class="qtext" style="display:block;margin:0 0 6px;font-size:.8rem;font-weight:700">Your biggest bottlenecks right now <small style="font-weight:500;opacity:.65">(pick any)</small></span><div class="chips"><label class="chip"><input type="checkbox" name="bottleneck" value="strategy"><span>Strategy</span></label><label class="chip"><input type="checkbox" name="bottleneck" value="finance"><span>Finance</span></label><label class="chip"><input type="checkbox" name="bottleneck" value="operations"><span>Operations</span></label><label class="chip"><input type="checkbox" name="bottleneck" value="legal"><span>Legal &amp; risk</span></label><label class="chip"><input type="checkbox" name="bottleneck" value="sales"><span>Sales &amp; marketing</span></label><label class="chip"><input type="checkbox" name="bottleneck" value="technology"><span>Technology</span></label><label class="chip"><input type="checkbox" name="bottleneck" value="people"><span>People</span></label><label class="chip"><input type="checkbox" name="bottleneck" value="founder"><span>Me, the founder</span></label></div></div>
-        <div class="field"><label class="q" for="bottleneck_detail">Tell us more <small>(optional)</small></label><textarea id="bottleneck_detail" name="bottleneck_detail" maxlength="1500"></textarea></div>
-        <div class="field"><label class="q" for="win">What would a win look like 12 months from now?</label><textarea id="win" name="win" required maxlength="1500"></textarea></div>
-        <div class="field"><label class="q" for="advice">Tell us about advice you acted on that changed your business.</label><textarea id="advice" name="advice" required maxlength="1500"></textarea></div>
-      </fieldset>
-
-      <fieldset>
-        <legend><span class="n">05</span>Anything else</legend>
-        <div class="row">
-          <div class="field"><label class="q" for="link">Deck or other link <small>(optional)</small></label><input type="text" id="link" name="link" inputmode="url" maxlength="300"></div>
-          <div class="field"><label class="q" for="source">How did you hear about us? <small>(optional)</small></label><input type="text" id="source" name="source" maxlength="300"></div>
-        </div>
       </fieldset>
 
       <div class="fax" aria-hidden="true"><label for="fax">Fax</label><input type="text" id="fax" name="fax" tabindex="-1" autocomplete="off"></div>
@@ -149,7 +133,7 @@
       var form = document.getElementById("apply");
       var status = document.getElementById("status");
       var started = Date.now();
-      var groups = ["team", "revenue", "customers", "raised", "majority", "raising", "bottleneck"];
+      var groups = ["team", "revenue", "raised", "majority", "raising", "bottleneck"];
       function fieldOf(el) { return el.closest(".field"); }
       function check() {
         var bad = [];
@@ -191,7 +175,7 @@
           .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, body: j }; }); })
           .then(function (res) {
             if (res.body.ok) {
-              form.outerHTML = '<div class="done" tabindex="-1" id="done"><h2>Thanks. <span class="o">We’ve got it.</span></h2><p>We read every application personally and will be in touch either way.</p></div>';
+              form.outerHTML = '<div class="done" tabindex="-1" id="done"><h2>Thanks. <span class="o">We’ve got it.</span></h2><p>We’ll review it and reach out if it looks like a fit.</p></div>';
               var d = document.getElementById("done"); d.focus(); d.scrollIntoView({ behavior: "smooth", block: "center" });
               return;
             }
