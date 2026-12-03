@@ -71,6 +71,51 @@
     h1 span { color: var(--orange); }
     .art-dark { display: none; }
     .art-link { display: block; }
+    .stage { position: relative; }
+    .bubble {
+      position: absolute;
+      z-index: 1;
+      padding: 10px 16px;
+      background: var(--bg);
+      color: var(--graphite);
+      border: 2px solid var(--graphite);
+      border-radius: 22px;
+      font-weight: 700;
+      font-size: clamp(0.8rem, 2.2vw, 1rem);
+      line-height: 1.25;
+      white-space: nowrap;
+      text-decoration: none;
+      animation: bob 4s ease-in-out infinite;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .bubble span { color: var(--orange); }
+    .bubble:hover, .bubble:focus-visible { color: var(--orange); border-color: var(--orange); outline: none; }
+    .bubble::before, .bubble::after { content: ""; position: absolute; border-style: solid; }
+    /* left bubble, tail pointing right toward the head */
+    .b-define { top: 24%; right: 82%; }
+    .b-define::before { top: 50%; right: -14px; margin-top: -9px; border-width: 9px 0 9px 14px; border-color: transparent transparent transparent var(--graphite); }
+    .b-define::after { top: 50%; right: -10px; margin-top: -7px; border-width: 7px 0 7px 11px; border-color: transparent transparent transparent var(--bg); }
+    /* right bubble, tail pointing left toward the mouth */
+    .b-invest { top: 62%; left: calc(100% + 18px); animation-delay: -2s; }
+    .b-invest::before { top: 50%; left: -14px; margin-top: -9px; border-width: 9px 14px 9px 0; border-color: transparent var(--graphite) transparent transparent; }
+    .b-invest::after { top: 50%; left: -10px; margin-top: -7px; border-width: 7px 11px 7px 0; border-color: transparent var(--bg) transparent transparent; }
+    .bubble:hover::before, .bubble:focus-visible::before { border-left-color: var(--orange); border-right-color: var(--orange); }
+    .b-define:hover::before, .b-define:focus-visible::before { border-color: transparent transparent transparent var(--orange); }
+    .b-invest:hover::before, .b-invest:focus-visible::before { border-color: transparent var(--orange) transparent transparent; }
+    @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+    @media (prefers-reduced-motion: reduce) { .bubble { animation: none; } }
+    /* narrow screens: tuck bubbles into the empty corners of the art, tails point down/up */
+    @media (max-width: 640px) {
+      img { height: min(50vh, 440px); }
+      .b-define { top: -2%; right: auto; left: -12%; }
+      .b-define::before { top: auto; bottom: -14px; right: auto; left: 28px; margin: 0; border-width: 14px 9px 0 9px; border-color: var(--graphite) transparent transparent transparent; }
+      .b-define::after { top: auto; bottom: -10px; right: auto; left: 30px; margin: 0; border-width: 11px 7px 0 7px; border-color: var(--bg) transparent transparent transparent; }
+      .b-define:hover::before, .b-define:focus-visible::before { border-color: var(--orange) transparent transparent transparent; }
+      .b-invest { top: auto; bottom: 2%; left: auto; right: -10%; }
+      .b-invest::before { top: -14px; left: 30%; margin: 0; border-width: 0 9px 14px 9px; border-color: transparent transparent var(--graphite) transparent; }
+      .b-invest::after { top: -10px; left: 30%; margin: 0 0 0 2px; border-width: 0 7px 11px 7px; border-color: transparent transparent var(--bg) transparent; }
+      .b-invest:hover::before, .b-invest:focus-visible::before { border-color: transparent transparent var(--orange) transparent; }
+    }
     .art-link:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
     .theme-switch {
       position: fixed;
@@ -118,10 +163,14 @@
     <button type="button" data-theme-choice="dark" aria-label="Dark" title="Dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
   </div>
   <main>
-    <a class="art-link" href="define/" aria-label="What is a donkeycorn?">
+    <div class="stage">
+    <a class="bubble b-define" href="define/">What’s a donkey<span>corn</span>?</a>
+    <a class="bubble b-invest" href="invest/">How we invest →</a>
+    <a class="art-link" href="define/" aria-label="What is a donkeycorn?" tabindex="-1">
       <img class="art-light" src="assets/donkeycorn.png" alt="A donkey with a carrot for a unicorn horn" width="480" height="800">
       <img class="art-dark" src="assets/donkeycorn-dark.png" alt="A donkey with a carrot for a unicorn horn" width="480" height="800" loading="lazy">
     </a>
+    </div>
     <h1>donkeycorn<span>.co</span></h1>
   </main>
   <script>
