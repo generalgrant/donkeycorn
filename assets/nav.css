@@ -1,0 +1,20 @@
+/* Page-to-page slides (cross-document View Transitions).
+   Browsers without support just navigate normally. */
+@view-transition { navigation: auto; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* home -> invest: the page swipes up */
+  html.vt-up::view-transition-old(root) { animation: vt-out-up 0.55s cubic-bezier(0.65, 0, 0.35, 1) both; }
+  html.vt-up::view-transition-new(root) { animation: vt-in-up 0.55s cubic-bezier(0.65, 0, 0.35, 1) both; }
+  /* invest -> apply: the page swipes off to the left */
+  html.vt-left::view-transition-old(root) { animation: vt-out-left 0.5s cubic-bezier(0.65, 0, 0.35, 1) both; }
+  html.vt-left::view-transition-new(root) { animation: vt-in-left 0.5s cubic-bezier(0.65, 0, 0.35, 1) both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+@keyframes vt-out-up { to { transform: translateY(-100%); } }
+@keyframes vt-in-up { from { transform: translateY(100%); } }
+@keyframes vt-out-left { to { transform: translateX(-100%); } }
+@keyframes vt-in-left { from { transform: translateX(100%); } }
