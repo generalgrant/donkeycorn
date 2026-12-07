@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy — donkeycorn.co</title>
+  <meta name="description" content="How donkeycorn.co handles your information.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #ffffff; --graphite: #2b2d31; --orange: #ea8a52; }
+    :root[data-theme="dark"] { --bg: #1b1c1f; --graphite: #ece8e1; }
+    @media (prefers-color-scheme: dark) { :root[data-theme="system"] { --bg: #1b1c1f; --graphite: #ece8e1; } }
+    html { font-size: 115%; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--graphite); font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; font-weight: 500; line-height: 1.6; padding: 48px 16px; -webkit-font-smoothing: antialiased; }
+    main { max-width: 40rem; margin: 0 auto; }
+    .crumb { margin: 0 0 18px; font-size: 0.78rem; opacity: 0.7; }
+    .o { color: var(--orange); }
+    h1 { margin: 0 0 6px; font-size: clamp(1.8rem, 6vw, 2.4rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+    .date { margin: 0 0 28px; font-size: 0.75rem; opacity: 0.65; }
+    h2 { margin: 28px 0 8px; font-size: 0.95rem; color: var(--orange); }
+    p, li { font-size: 0.84rem; }
+    p { margin: 0 0 10px; }
+    ul { margin: 0 0 10px; padding-left: 1.2em; }
+    li { margin-bottom: 6px; }
+    li::marker { color: var(--orange); }
+    a { color: var(--graphite); text-decoration-color: var(--orange); text-underline-offset: 4px; }
+    a:hover { color: var(--orange); }
+    nav { margin-top: 36px; font-size: 0.78rem; }
+  </style>
+  <script>
+    try {
+      var saved = localStorage.getItem("theme");
+      if (saved === "light" || saved === "dark" || saved === "system") document.documentElement.dataset.theme = saved;
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <main>
+    <p class="crumb"><a href="/">donkeycorn<span class="o">.co</span></a> / privacy</p>
+    <h1>Privacy</h1>
+    <p class="date">Effective December 7, 2026</p>
+
+    <p>Short version: we collect what you choose to send us, use it to evaluate your company, and don’t sell or share it for marketing. No ads, no analytics, no tracking cookies.</p>
+
+    <h2>Browsing the site</h2>
+    <p>We don’t run analytics or set cookies. Your browser stores two small preferences on your own device: your light/dark theme choice and which way the page should slide. Neither is sent to us.</p>
+    <p>Like any website, the services that deliver it see basic request data such as your IP address and browser type:</p>
+    <ul>
+      <li>GitHub Pages hosts the site.</li>
+      <li>Google Fonts serves the typeface.</li>
+      <li>Cloudflare provides our DNS and carries application submissions to us.</li>
+    </ul>
+    <p>Each handles that data under its own privacy policy.</p>
+
+    <h2>Applying</h2>
+    <p>When you apply, we receive what you enter in the form: your name, email, company, website, and your answers. We use it to evaluate your company and contact you about it. That’s it.</p>
+    <ul>
+      <li>Applications are stored on a private system we run ourselves, visible only to the donkeycorn<span class="o">.co</span> team.</li>
+      <li>We don’t keep access logs. Your IP address is held in memory for up to an hour to stop spam, then discarded.</li>
+      <li>We may share your application with an advisor we’re considering for your company, and only for that purpose.</li>
+      <li>We never sell your information or use it for advertising.</li>
+    </ul>
+
+    <h2>How long we keep it</h2>
+    <p>We keep applications as long as they’re useful for evaluating and working with you. If we don’t move forward, you can ask us to delete yours at any time.</p>
+
+    <h2>Your choices</h2>
+    <p>You can ask to see, correct, or delete the information you sent us. Just reply to any email from us and we’ll take care of it.</p>
+
+    <h2>Changes</h2>
+    <p>If we change this policy, we’ll update it here and change the date above.</p>
+
+    <nav><a href="/">← back to donkeycorn.co</a></nav>
+  </main>
+</body>
+</html>
