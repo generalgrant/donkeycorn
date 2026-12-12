@@ -2,6 +2,8 @@
 <html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' https://apply.donkeycorn.co http:; form-action 'self'; base-uri 'none'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Apply — donkeycorn.co</title>
   <meta name="description" content="Apply to be backed by donkeycorn.co.">
@@ -128,10 +130,14 @@
   <script>
     (function () {
       var ENDPOINT = "https://apply.donkeycorn.co/apply";
-      // Local testing only: ?intake=http://<local host>/apply
+      // Local testing only: ?intake=http://<this page's host>:<port>/apply.
+      // Ignored on the live https site.
       try {
         var o = new URLSearchParams(location.search).get("intake");
-        if (o && /^http:\/\/(localhost|127\.0\.0\.1|100\.116\.157\.122)(:\d+)?\/apply$/.test(o)) ENDPOINT = o;
+        if (o && location.protocol === "http:") {
+          var u = new URL(o);
+          if (u.protocol === "http:" && u.hostname === location.hostname && u.pathname === "/apply" && !u.search) ENDPOINT = u.href;
+        }
       } catch (e) {}
       var form = document.getElementById("apply");
       var status = document.getElementById("status");
