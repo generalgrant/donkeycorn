@@ -10,9 +10,8 @@
   <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="preload" href="/assets/fonts/jetbrains-mono-roman-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/fonts/fonts.css?v=1">
   <style>
     :root { --bg: #ffffff; --graphite: #2b2d31; --orange: #ea8a52; }
     :root[data-theme="dark"] { --bg: #1b1c1f; --graphite: #ece8e1; }
@@ -55,7 +54,6 @@
     <p>Like any website, the services that deliver it see basic request data such as your IP address and browser type:</p>
     <ul>
       <li>GitHub Pages hosts the site.</li>
-      <li>Google Fonts serves the typeface.</li>
       <li>Cloudflare provides our DNS and carries application submissions to us.</li>
     </ul>
     <p>Each handles that data under its own privacy policy.</p>
